@@ -1,26 +1,414 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Tokens (baseados no design system de referência)
+   Troque as 4 cores de acento para mudar o tema inteiro.
+------------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ui-accent: #14b8a6;
+  --ui-accent-dark: #0d9488;
+  --ui-accent-light: #2dd4bf;
+  --ui-accent-glow: #5eead4;
+
+  --surface: #050505;
+  --border: rgb(255 255 255 / 0.08);
+  --divider: rgb(255 255 255 / 0.05);
+  --text: #ffffff;
+  --text-secondary: #acacac;
+  --text-copy: #b4b4b4;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+  --color-surface: var(--surface);
+  --color-accent: var(--ui-accent);
+  --color-accent-dark: var(--ui-accent-dark);
+  --color-accent-light: var(--ui-accent-light);
+  --color-accent-glow: var(--ui-accent-glow);
+  --color-copy: var(--text-copy);
+  --color-muted: var(--text-secondary);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
+
+::selection {
+  background: color-mix(in srgb, var(--ui-accent) 35%, transparent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ui-accent-light);
+  outline-offset: 3px;
+}
+
+@layer components {
+/* ------------------------------------------------------------------
+   Fundo aurora (CSS puro, sem runtime externo)
+------------------------------------------------------------------- */
+.aura {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--surface);
+}
+.aura__blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.aura__blob--1 {
+  width: 60vmax;
+  height: 60vmax;
+  left: -15vmax;
+  top: 35%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ui-accent-dark) 55%, transparent), transparent 65%);
+  animation: aura-drift-1 26s ease-in-out infinite alternate;
+}
+.aura__blob--2 {
+  width: 55vmax;
+  height: 55vmax;
+  right: -18vmax;
+  top: -15vmax;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ui-accent) 35%, transparent), transparent 65%);
+  animation: aura-drift-2 32s ease-in-out infinite alternate;
+}
+.aura__blob--3 {
+  width: 40vmax;
+  height: 40vmax;
+  left: 30%;
+  bottom: -25vmax;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ui-accent-glow) 18%, transparent), transparent 65%);
+  animation: aura-drift-3 38s ease-in-out infinite alternate;
+}
+/* Arco luminoso, como na referência */
+.aura__arc {
+  position: absolute;
+  width: 140vmax;
+  height: 140vmax;
+  left: -95vmax;
+  top: 25vh;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ui-accent-light) 22%, transparent);
+  box-shadow: 0 0 60px color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 60%, transparent);
+}
+.aura__grain {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000, transparent);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000, transparent);
+}
+.aura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(5 5 5 / 0.1), transparent 45%, rgb(5 5 5 / 0.6));
+}
+@keyframes aura-drift-1 {
+  to { transform: translate(12vmax, -10vmax) scale(1.1); }
+}
+@keyframes aura-drift-2 {
+  to { transform: translate(-10vmax, 12vmax) scale(0.9); }
+}
+@keyframes aura-drift-3 {
+  to { transform: translate(-14vmax, -6vmax) scale(1.15); }
+}
+
+/* ------------------------------------------------------------------
+   Tipografia
+------------------------------------------------------------------- */
+.text-gradient-silver {
+  background-image: linear-gradient(to bottom, #fff, #e5e5e5 45%, #8a8a8a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.text-gradient-accent {
+  background-image: linear-gradient(to bottom, var(--ui-accent-glow), var(--ui-accent-dark));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ui-accent-light);
+}
+
+/* ------------------------------------------------------------------
+   Botão com borda giratória (button-glow)
+------------------------------------------------------------------- */
+.button-glow {
+  position: relative;
+  display: inline-flex;
+  border-radius: 9999px;
+  padding: 1px;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.2), transparent, rgb(255 255 255 / 0.05));
+  box-shadow: 0 0 30px 0 color-mix(in srgb, var(--ui-accent-glow) 25%, transparent);
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+.button-glow:hover {
+  box-shadow: 0 0 50px 10px color-mix(in srgb, var(--ui-accent-glow) 35%, transparent);
+}
+.button-glow__border {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.button-glow__border::before {
+  content: "";
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  inset: -100%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 80deg,
+    color-mix(in srgb, var(--ui-accent-glow) 80%, transparent) 180deg,
+    transparent 280deg
+  );
+  animation: spin 3s linear infinite;
+}
+.button-glow__inner {
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: rgb(10 10 10 / 0.92);
+  backdrop-filter: blur(24px);
+}
+.button-glow__row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1.1rem 0.7rem 0.8rem;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.95);
+}
+.button-glow__icon {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, var(--ui-accent-light), var(--ui-accent-dark));
+  box-shadow: 0 10px 15px -3px color-mix(in srgb, var(--ui-accent-glow) 30%, transparent);
+  outline: 1px solid rgb(255 255 255 / 0.2);
+  transition: transform 0.3s ease;
+}
+.button-glow:hover .button-glow__icon {
+  transform: scale(1.1);
+}
+.button-glow__arrow {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.1);
+  color: rgb(255 255 255 / 0.8);
+  transition: transform 0.3s ease;
+}
+.button-glow:hover .button-glow__arrow {
+  transform: translateX(2px);
+}
+
+/* Botão secundário (ghost) */
+.button-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: rgb(255 255 255 / 0.03);
+  padding: 0.8rem 1.25rem;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.85);
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+.button-ghost:hover {
+  border-color: color-mix(in srgb, var(--ui-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--ui-accent) 8%, transparent);
+  color: #fff;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ------------------------------------------------------------------
+   Cards
+------------------------------------------------------------------- */
+/* Card de mídia/projeto (platform-media-card) */
+.media-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 0.05);
+  background: linear-gradient(135deg, #000, #030303);
+  padding: 12px;
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.6);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.5s ease, box-shadow 0.5s ease;
+}
+.media-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--ui-accent) 30%, transparent);
+  box-shadow: 0 0 30px -12px color-mix(in srgb, var(--ui-accent) 45%, transparent);
+}
+.media-card__beam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: 60%;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ui-accent) 60%, transparent), transparent);
+}
+.media-card__glow {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 55%;
+  background: radial-gradient(ellipse at top, color-mix(in srgb, var(--ui-accent) 22%, transparent), transparent 72%);
+  pointer-events: none;
+}
+.media-card__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(70% 55% at 50% 15%, #000, transparent);
+  mask-image: radial-gradient(70% 55% at 50% 15%, #000, transparent);
+}
+.media-card__inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  background: var(--surface);
+}
+
+/* Card de habilidade (trail-card) */
+.trail-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  height: 100%;
+  padding: 24px 26px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgb(255 255 255 / 0.02);
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+.trail-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--ui-accent) 34%, transparent);
+  background: color-mix(in srgb, var(--ui-accent) 6%, rgb(255 255 255 / 0.02));
+}
+.icon-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--ui-accent) 20%, transparent);
+  color: var(--ui-accent-light);
+  font-size: 26px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.trail-card:hover .icon-tile {
+  background: var(--ui-accent);
+  color: var(--surface);
+}
+.trail-card:hover .trail-card__title {
+  color: var(--ui-accent-light);
+}
+
+/* Pílula / tag */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: rgb(255 255 255 / 0.03);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+.chip--accent {
+  border-color: color-mix(in srgb, var(--ui-accent) 30%, transparent);
+  background: color-mix(in srgb, var(--ui-accent) 10%, transparent);
+  color: var(--ui-accent-light);
+}
+
+/* ------------------------------------------------------------------
+   Animação de entrada ao rolar
+------------------------------------------------------------------- */
+/* Só esconde quando há JS (classe "js" no <html>), para nunca sumir conteúdo. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Entrada do hero: CSS puro, roda no carregamento sem depender de JS. */
+.hero-in {
+  animation: hero-in 1.2s var(--ease-out) both;
+  animation-delay: var(--hero-delay, 0ms);
+}
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-in { animation: none; }
+  .aura__blob,
+  .button-glow__border::before { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .media-card,
+  .trail-card { transition: none; }
+  .media-card:hover,
+  .trail-card:hover { transform: none; }
+}
+} /* fim @layer components */
