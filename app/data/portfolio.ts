@@ -87,25 +87,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "CV Analyser",
+    title: "SuperRH Intelligence",
     description:
-      "Analisador de currículos com IA: lê PDFs de candidatos e gera resumo estruturado, nota de 0 a 10 e parecer crítico frente a uma vaga, com ranking dos candidatos.",
-    tags: ["Python", "Groq LLM", "Streamlit", "SQLite", "PyMuPDF"],
-    icon: "cpu",
+      "Projeto real, construído do zero para uma rede de supermercados do DF: plataforma de recrutamento com banco de talentos, vagas e processos seletivos por loja e análise de currículos com IA. A decisão final é sempre humana.",
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Python", "FastAPI", "N8N", "IA"],
+    icon: "chart",
     highlights: [
-      "Notas em JSON mode com validação",
-      "Ranking interativo com AgGrid",
-      "Importação opcional do Google Drive",
+      "Isolamento entre lojas garantido no banco (Row Level Security)",
+      "Currículos em PDF, Word e foto lidos por IA e comparados com a vaga",
+      "Recebimento automático por e-mail com N8N",
+      "Mais de 350 testes automáticos",
     ],
-    repo: undefined, // TODO: link do GitHub
-  },
-  {
-    title: "Analisador de CV (Web)",
-    description:
-      "Versão web do analisador de currículos, construída com Next.js e Tailwind CSS para rodar direto no navegador.", // TODO
-    tags: ["Next.js", "React", "TypeScript", "Tailwind"],
-    icon: "code",
-    highlights: ["Interface responsiva", "App Router do Next.js", "Pronto para deploy na Vercel"],
+    repo: "https://github.com/andersonmsouza/superrh-intelligence",
+    demo: "https://superrh-intelligence-flame.vercel.app",
   },
   {
     title: "Este portfólio",
