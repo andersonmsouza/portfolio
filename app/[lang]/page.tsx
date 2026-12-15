@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
+import photo from "../assets/anderson-mendes.jpg";
 import { getContent } from "../data/content";
 import { hasLocale, identity, socials, tools } from "../data/portfolio";
 import { Header } from "../components/Header";
@@ -110,9 +112,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <div className="media-card__glow" />
               <div className="media-card__dots" />
               <div className="media-card__inner p-8">
-                {/* TODO: troque por <Image src="/sua-foto.jpg" ... /> quando tiver uma foto */}
-                <div className="mx-auto grid aspect-square w-40 place-items-center rounded-full border border-white/10 bg-gradient-to-b from-accent-light/25 to-transparent font-display text-6xl italic text-white">
-                  {identity.initials}
+                <div className="mx-auto aspect-square w-40 overflow-hidden rounded-full border border-white/10 bg-gradient-to-b from-accent-light/25 to-transparent shadow-[0_0_40px_-8px_var(--ui-accent)] ring-1 ring-accent/30 ring-offset-4 ring-offset-[#050505]">
+                  <Image
+                    src={photo}
+                    alt={ui.photoAlt}
+                    sizes="160px"
+                    placeholder="blur"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
                 <p className="mt-6 text-center text-xl font-medium tracking-tight text-white">{identity.name}</p>
                 <p className="text-center text-sm text-muted">

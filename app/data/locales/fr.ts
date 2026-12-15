@@ -130,6 +130,7 @@ export const fr: Content = {
     contactText:
       "Je suis ouvert aux opportunités, aux missions freelance et aux bonnes discussions sur la technologie. Je vous répondrai dès que possible.",
     footer: "Fait avec Next.js.",
+    photoAlt: "Photo d'Anderson Mendes de Souza",
     backToTop: "Retour en haut ↑",
   },
 };

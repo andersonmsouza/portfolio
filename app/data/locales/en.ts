@@ -125,6 +125,7 @@ export const en: Content = {
     contactText:
       "I'm open to job opportunities, freelance work and good conversations about technology. I'll get back to you as soon as I can.",
     footer: "Built with Next.js.",
+    photoAlt: "Photo of Anderson Mendes de Souza",
     backToTop: "Back to top ↑",
   },
 };

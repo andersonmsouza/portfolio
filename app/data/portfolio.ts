@@ -118,6 +118,7 @@ export type Content = {
     contactTitle: Accented;
     contactText: string;
     footer: string;
+    photoAlt: string;
     backToTop: string;
   };
 };
