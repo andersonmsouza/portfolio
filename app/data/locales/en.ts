@@ -1,12 +1,12 @@
 import { projectMeta, type Content } from "../portfolio";
 
 const summary =
-  "Data Analyst with hands-on experience in Python, SQL and N8N automation, turning data into actionable business insights.";
+  "Data Analyst with hands-on experience in Python, SQL and n8n automation, turning data into actionable business insights.";
 
 export const en: Content = {
   meta: { description: summary },
   profile: {
-    role: "Data Analyst",
+    role: "Data Analyst | AI Solutions & Automation",
     headline: { line1: "Turning data", line2: "into", accent: "decisions" },
     summary,
     location: "Curvelo, MG · Brazil",
@@ -21,19 +21,19 @@ export const en: Content = {
   stats: [
     { value: "7+", label: "years of experience" },
     { value: "Python", label: "& SQL" },
-    { value: "N8N", label: "automation" },
+    { value: "n8n", label: "automation" },
   ],
   about: {
     title: { text: "Data that becomes", accent: "business decisions" },
     paragraphs: [
-      "I'm a Data Analyst with hands-on experience in Python (Pandas, NumPy, Matplotlib and Streamlit), SQL (MySQL and PostgreSQL) and process automation with N8N, turning data into actionable business insights.",
+      "I'm a Data Analyst with hands-on experience in Python (Pandas, NumPy, Matplotlib and Streamlit), SQL (MySQL and PostgreSQL) and process automation with n8n, turning data into actionable business insights.",
       "I work on exploratory analysis, data cleaning and visualization, dashboard development and workflow automation, cutting down manual operational work. I have a background in Data Science and Artificial Intelligence, and I use AI to work faster while validating every result with SQL and statistics.",
       "I hold a degree in Systems Analysis and Development and have worked in business and technology environments since 2019. I'm open to Data Analyst opportunities and to conversations about Data Analysis, Automation and Business Intelligence.",
     ],
   },
   experience: [
-    { role: "Data Analyst", org: "Mendes & Souza Marketing Digital", period: "Nov 2019 – Present", place: "Curvelo, MG, Brazil" },
-    { role: "Developer", org: "Freelance" },
+    { role: "Data Analyst", org: "Mendes & Souza Marketing Digital", period: "Nov 2019 – Present", place: "Curvelo, MG, Brazil · Remote" },
+    { role: "Developer", org: "Freelance", period: "Dec 2026 – Present" },
   ],
   education: [
     {
@@ -52,12 +52,13 @@ export const en: Content = {
       ...projectMeta.superrh,
       tags: projectMeta.superrh.tags.map((t) => (t === "IA" ? "AI" : t)),
       description:
-        "A real project, built from scratch for a supermarket chain in Brasília: a recruiting platform with a talent pool, per-store job openings and hiring processes, and AI-powered résumé analysis. The final decision is always made by a person.",
+        "A real project, built from scratch for a retail chain in Brasília: a recruiting platform with a talent pool, per-store job openings and hiring processes, and AI-powered résumé analysis. The final decision is always made by a person.",
       highlights: [
         "Store-level data isolation enforced in the database (Row Level Security)",
         "Résumés in PDF, Word or photo read by AI and matched against the job",
-        "Automatic intake by email with N8N",
+        "Automatic intake by email with n8n",
         "More than 350 automated tests",
+        "In final testing, using fictitious data",
       ],
     },
     {
@@ -81,7 +82,7 @@ export const en: Content = {
     },
     {
       title: "Process Automation",
-      text: "N8N workflows and Python scripts that eliminate repetitive tasks and reduce manual work.",
+      text: "n8n workflows and Python scripts that eliminate repetitive tasks and reduce manual work.",
       icon: "magic",
     },
     {
@@ -101,7 +102,7 @@ export const en: Content = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     languageAria: "Language",
-    available: "Available for new projects",
+    available: "Open to opportunities · remote, hybrid or on-site",
     hello: "Hi, I'm",
     viewProjects: "View projects",
     getInTouch: "Get in touch",

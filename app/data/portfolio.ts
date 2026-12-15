@@ -51,7 +51,11 @@ export const tools = [
   "NumPy",
   "Matplotlib",
   "Streamlit",
-  "N8N",
+  "n8n",
+  "Next.js",
+  "TypeScript",
+  "Supabase",
+  "FastAPI",
   "Git & GitHub",
   "LLM APIs",
 ];
@@ -60,7 +64,7 @@ export const tools = [
 export const projectMeta = {
   superrh: {
     title: "SuperRH Intelligence",
-    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Python", "FastAPI", "N8N", "IA"],
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Python", "FastAPI", "n8n", "IA"],
     icon: "chart" as IconName,
     repo: "https://github.com/andersonmsouza/superrh-intelligence",
     demo: "https://superrh-intelligence-flame.vercel.app",

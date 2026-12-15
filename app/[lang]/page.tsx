@@ -122,9 +122,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   />
                 </div>
                 <p className="mt-6 text-center text-xl font-medium tracking-tight text-white">{identity.name}</p>
-                <p className="text-center text-sm text-muted">
-                  {profile.role} · {profile.location}
-                </p>
+                <p className="mt-1 text-center text-sm text-copy">{profile.role}</p>
+                <p className="text-center text-sm text-muted">{profile.location}</p>
                 <ul className="mt-6 flex flex-wrap justify-center gap-2">
                   {tools.slice(0, 6).map((t) => (
                     <li key={t} className="chip">

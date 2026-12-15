@@ -1,12 +1,12 @@
 import { projectMeta, type Content } from "../portfolio";
 
 const summary =
-  "Analyste de données avec une expérience concrète en Python, SQL et automatisation avec N8N, je transforme les données en insights exploitables pour l'entreprise.";
+  "Analyste de données avec une expérience concrète en Python, SQL et automatisation avec n8n, je transforme les données en insights exploitables pour l'entreprise.";
 
 export const fr: Content = {
   meta: { description: summary },
   profile: {
-    role: "Analyste de données",
+    role: "Analyste de données | Solutions d'IA et automatisation",
     headline: { line1: "Je transforme les données", line2: "en", accent: "décisions" },
     summary,
     location: "Curvelo, MG · Brésil",
@@ -21,12 +21,12 @@ export const fr: Content = {
   stats: [
     { value: "7+", label: "ans d'expérience" },
     { value: "Python", label: "& SQL" },
-    { value: "N8N", label: "automatisation" },
+    { value: "n8n", label: "automatisation" },
   ],
   about: {
     title: { text: "Des données qui deviennent", accent: "des décisions" },
     paragraphs: [
-      "Je suis analyste de données, avec une expérience concrète en Python (Pandas, NumPy, Matplotlib et Streamlit), en SQL (MySQL et PostgreSQL) et en automatisation de processus avec N8N. Je transforme les données en insights exploitables pour l'entreprise.",
+      "Je suis analyste de données, avec une expérience concrète en Python (Pandas, NumPy, Matplotlib et Streamlit), en SQL (MySQL et PostgreSQL) et en automatisation de processus avec n8n. Je transforme les données en insights exploitables pour l'entreprise.",
       "Je travaille sur l'analyse exploratoire, le nettoyage et la visualisation de données, la création de tableaux de bord et l'automatisation de flux de travail, afin de réduire les tâches opérationnelles manuelles. J'ai une formation en science des données et en intelligence artificielle, et j'utilise l'IA pour travailler plus vite, en validant chaque résultat avec SQL et les statistiques.",
       "Diplômé en analyse et développement de systèmes, j'évolue depuis 2019 dans des environnements business et technologiques. Je suis ouvert à des opportunités en tant qu'analyste de données et à des échanges sur l'analyse de données, l'automatisation et la business intelligence.",
     ],
@@ -36,9 +36,9 @@ export const fr: Content = {
       role: "Analyste de données",
       org: "Mendes & Souza Marketing Digital",
       period: "nov. 2019 – aujourd'hui",
-      place: "Curvelo, MG, Brésil",
+      place: "Curvelo, MG, Brésil · À distance",
     },
-    { role: "Développeur", org: "Freelance" },
+    { role: "Développeur", org: "Freelance", period: "déc. 2026 – aujourd'hui" },
   ],
   education: [
     {
@@ -56,12 +56,13 @@ export const fr: Content = {
     {
       ...projectMeta.superrh,
       description:
-        "Un projet réel, construit de zéro pour une chaîne de supermarchés à Brasília : une plateforme de recrutement avec vivier de talents, offres d'emploi et processus de sélection par magasin, et analyse de CV par IA. La décision finale revient toujours à un humain.",
+        "Un projet réel, construit de zéro pour une chaîne de magasins à Brasília : une plateforme de recrutement avec vivier de talents, offres d'emploi et processus de sélection par magasin, et analyse de CV par IA. La décision finale revient toujours à un humain.",
       highlights: [
         "Isolation des données entre magasins garantie dans la base (Row Level Security)",
         "CV en PDF, Word ou photo lus par l'IA et comparés à l'offre",
-        "Réception automatique par e-mail avec N8N",
+        "Réception automatique par e-mail avec n8n",
         "Plus de 350 tests automatisés",
+        "En phase finale de tests, avec des données fictives",
       ],
     },
     {
@@ -85,7 +86,7 @@ export const fr: Content = {
     },
     {
       title: "Automatisation des processus",
-      text: "Workflows N8N et scripts Python qui éliminent les tâches répétitives et réduisent le travail manuel.",
+      text: "Workflows n8n et scripts Python qui éliminent les tâches répétitives et réduisent le travail manuel.",
       icon: "magic",
     },
     {
@@ -105,7 +106,7 @@ export const fr: Content = {
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
     languageAria: "Langue",
-    available: "Disponible pour de nouveaux projets",
+    available: "Ouvert aux opportunités · à distance, hybride ou sur site",
     hello: "Bonjour, je suis",
     viewProjects: "Voir les projets",
     getInTouch: "Me contacter",

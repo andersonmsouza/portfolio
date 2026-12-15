@@ -16,7 +16,7 @@ const outDir = join(root, "public", "og");
 mkdirSync(outDir, { recursive: true });
 
 const name = "Anderson Mendes de Souza";
-const tags = ["Python", "SQL", "N8N", "Streamlit", "IA"];
+const tags = ["Python", "SQL", "n8n", "Streamlit", "IA"];
 const texts = {
   pt: { role: "Analista de Dados", line1: "Transformo dados", line2: "em", accent: "decisões", tags },
   en: { role: "Data Analyst", line1: "Turning data", line2: "into", accent: "decisions", tags: tags.map((t) => (t === "IA" ? "AI" : t)) },
