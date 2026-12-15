@@ -1,7 +1,9 @@
-import { about, education, experience, languages, profile, projects, skills, socials, stats, tools } from "./data/portfolio";
-import { Header } from "./components/Header";
-import { ScrollReveal } from "./components/ScrollReveal";
-import { AuraBackground, GlowButton, SectionHeading, Serif } from "./components/ui";
+import { notFound } from "next/navigation";
+import { getContent } from "../data/content";
+import { hasLocale, identity, socials, tools } from "../data/portfolio";
+import { Header } from "../components/Header";
+import { ScrollReveal } from "../components/ScrollReveal";
+import { AuraBackground, GlowButton, SectionHeading, Serif } from "../components/ui";
 import {
   ArrowUpRightIcon,
   CheckIcon,
@@ -9,28 +11,32 @@ import {
   Icon,
   LinkedinIcon,
   MailIcon,
-} from "./components/icons";
+} from "../components/icons";
 
 const socialIcon = { github: GithubIcon, linkedin: LinkedinIcon } as const;
 
-export default function Home() {
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const { profile, stats, about, experience, education, languages, projects, skills, nav, ui } = getContent(lang);
+
   return (
     <>
       <AuraBackground />
-      <Header />
+      <Header locale={lang} nav={nav} ui={ui} />
       <ScrollReveal />
 
       <main id="topo" className="relative z-10">
         {/* ---------------- Hero ---------------- */}
         <section className="flex min-h-svh items-center px-6 pb-20 pt-32" aria-labelledby="hero-title">
           <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
-            {profile.available && (
+            {identity.available && (
               <span className="hero-in chip mb-8 gap-2">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-light opacity-60 motion-reduce:animate-none" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-light" />
                 </span>
-                Disponível para novos projetos
+                {ui.available}
               </span>
             )}
 
@@ -49,7 +55,7 @@ export default function Home() {
               className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-copy"
               style={{ "--hero-delay": "160ms" } as React.CSSProperties}
             >
-              Olá, sou <strong className="font-medium text-white">{profile.name}</strong>.{" "}
+              {ui.hello} <strong className="font-medium text-white">{identity.name}</strong>.{" "}
               {profile.summary}
             </p>
 
@@ -58,10 +64,10 @@ export default function Home() {
               style={{ "--hero-delay": "240ms" } as React.CSSProperties}
             >
               <GlowButton href="#projetos" icon={<ArrowUpRightIcon />}>
-                Ver projetos
+                {ui.viewProjects}
               </GlowButton>
               <a href="#contato" className="button-ghost">
-                <MailIcon className="text-lg" /> Entrar em contato
+                <MailIcon className="text-lg" /> {ui.getInTouch}
               </a>
             </div>
 
@@ -85,7 +91,7 @@ export default function Home() {
             <div>
               <SectionHeading
                 id="sobre-title"
-                eyebrow="Sobre mim"
+                eyebrow={ui.aboutEyebrow}
                 title={
                   <>
                     {about.title.text} <Serif>{about.title.accent}</Serif>
@@ -106,9 +112,9 @@ export default function Home() {
               <div className="media-card__inner p-8">
                 {/* TODO: troque por <Image src="/sua-foto.jpg" ... /> quando tiver uma foto */}
                 <div className="mx-auto grid aspect-square w-40 place-items-center rounded-full border border-white/10 bg-gradient-to-b from-accent-light/25 to-transparent font-display text-6xl italic text-white">
-                  {profile.initials}
+                  {identity.initials}
                 </div>
-                <p className="mt-6 text-center text-xl font-medium tracking-tight text-white">{profile.name}</p>
+                <p className="mt-6 text-center text-xl font-medium tracking-tight text-white">{identity.name}</p>
                 <p className="text-center text-sm text-muted">
                   {profile.role} · {profile.location}
                 </p>
@@ -129,10 +135,10 @@ export default function Home() {
           <div className="mx-auto max-w-6xl">
             <SectionHeading
               id="trajetoria-title"
-              eyebrow="Trajetória"
+              eyebrow={ui.journeyEyebrow}
               title={
                 <>
-                  Experiência e <Serif>formação</Serif>
+                  {ui.journeyTitle.text} <Serif>{ui.journeyTitle.accent}</Serif>
                 </>
               }
             />
@@ -140,7 +146,7 @@ export default function Home() {
             <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
               {/* Experiência em linha do tempo */}
               <div className="reveal trail-card flex-col gap-0">
-                <h3 className="eyebrow">Experiência</h3>
+                <h3 className="eyebrow">{ui.experienceLabel}</h3>
                 <ol className="mt-6 w-full space-y-8 border-l border-white/10 pl-6">
                   {experience.map((e) => (
                     <li key={e.role + e.org} className="relative">
@@ -160,7 +166,7 @@ export default function Home() {
 
               <div className="flex flex-col gap-6">
                 <div className="reveal trail-card flex-col gap-0" style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
-                  <h3 className="eyebrow">Formação</h3>
+                  <h3 className="eyebrow">{ui.educationLabel}</h3>
                   <ul className="mt-5 space-y-4">
                     {education.map((ed) => (
                       <li key={ed.course}>
@@ -173,7 +179,7 @@ export default function Home() {
                 </div>
 
                 <div className="reveal trail-card flex-col gap-0" style={{ "--reveal-delay": "180ms" } as React.CSSProperties}>
-                  <h3 className="eyebrow">Idiomas</h3>
+                  <h3 className="eyebrow">{ui.languagesLabel}</h3>
                   <ul className="mt-5 w-full space-y-3">
                     {languages.map((l) => (
                       <li key={l.name} className="flex items-baseline justify-between gap-4">
@@ -193,13 +199,13 @@ export default function Home() {
           <div className="mx-auto max-w-6xl">
             <SectionHeading
               id="projetos-title"
-              eyebrow="Projetos"
+              eyebrow={ui.projectsEyebrow}
               title={
                 <>
-                  Coisas que <Serif>construí</Serif>
+                  {ui.projectsTitle.text} <Serif>{ui.projectsTitle.accent}</Serif>
                 </>
               }
-              description="Projetos práticos em que apliquei Python, dados, automação e IA para resolver problemas concretos."
+              description={ui.projectsDescription}
             />
 
             <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -228,7 +234,7 @@ export default function Home() {
                         ))}
                       </ul>
 
-                      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tecnologias">
+                      <ul className="mt-6 flex flex-wrap gap-2" aria-label={ui.technologiesAria}>
                         {p.tags.map((t) => (
                           <li key={t} className="chip chip--accent">
                             {t}
@@ -240,12 +246,12 @@ export default function Home() {
                         <div className="mt-auto flex gap-4 pt-6 text-sm font-medium">
                           {p.repo && (
                             <a href={p.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-white/80 hover:text-accent-light">
-                              <GithubIcon /> Código
+                              <GithubIcon /> {ui.code}
                             </a>
                           )}
                           {p.demo && (
                             <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-white/80 hover:text-accent-light">
-                              <ArrowUpRightIcon /> Ver online
+                              <ArrowUpRightIcon /> {ui.viewLive}
                             </a>
                           )}
                         </div>
@@ -263,10 +269,10 @@ export default function Home() {
           <div className="mx-auto max-w-6xl">
             <SectionHeading
               id="habilidades-title"
-              eyebrow="Habilidades"
+              eyebrow={ui.skillsEyebrow}
               title={
                 <>
-                  O que eu <Serif>faço</Serif>
+                  {ui.skillsTitle.text} <Serif>{ui.skillsTitle.accent}</Serif>
                 </>
               }
             />
@@ -287,7 +293,7 @@ export default function Home() {
               ))}
             </ul>
 
-            <ul className="reveal mt-10 flex flex-wrap gap-2" aria-label="Ferramentas">
+            <ul className="reveal mt-10 flex flex-wrap gap-2" aria-label={ui.toolsAria}>
               {tools.map((t) => (
                 <li key={t} className="chip">
                   {t}
@@ -304,16 +310,16 @@ export default function Home() {
             <div className="media-card__glow" />
             <div className="media-card__dots" />
             <div className="media-card__inner flex flex-col items-center px-6 py-16 text-center md:px-16">
-              <span className="eyebrow">Contato</span>
+              <span className="eyebrow">{ui.contactEyebrow}</span>
               <h2 id="contato-title" className="mt-3 text-4xl font-medium leading-[1.08] tracking-tight text-white md:text-5xl">
-                Vamos construir <Serif>algo juntos?</Serif>
+                {ui.contactTitle.text} <Serif>{ui.contactTitle.accent}</Serif>
               </h2>
               <p className="mt-4 max-w-lg text-lg leading-relaxed text-copy">
-                Estou aberto a oportunidades, freelas e boas conversas sobre tecnologia. Responderei o mais rápido possível.
+                {ui.contactText}
               </p>
               <div className="mt-10">
-                <GlowButton href={`mailto:${profile.email}`} icon={<MailIcon />}>
-                  {profile.email}
+                <GlowButton href={`mailto:${identity.email}`} icon={<MailIcon />}>
+                  {identity.email}
                 </GlowButton>
               </div>
               <ul className="mt-8 flex gap-3">
@@ -342,10 +348,10 @@ export default function Home() {
       <footer className="relative z-10 border-t border-white/5 px-6 py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-sm text-muted sm:flex-row">
           <p>
-            © 2026 {profile.name}. Feito com Next.js.
+            © 2026 {identity.name}. {ui.footer}
           </p>
           <a href="#topo" className="hover:text-white">
-            Voltar ao topo ↑
+            {ui.backToTop}
           </a>
         </div>
       </footer>

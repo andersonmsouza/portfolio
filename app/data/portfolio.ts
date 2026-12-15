@@ -1,18 +1,27 @@
-// Todo o conteúdo do portfólio fica aqui: edite este arquivo para trocar textos,
-// projetos e links sem mexer nos componentes.
-// Itens marcados com "TODO" são provisórios e precisam do seu conteúdo real.
+// Dados que não mudam entre idiomas (nome, links, tecnologias) e os tipos do conteúdo.
+// Os textos de cada idioma ficam em app/data/locales/{pt,en,fr}.ts:
+// ao editar um texto, lembre-se de atualizar as três versões.
 
 export type IconName = "code" | "cpu" | "chart" | "magic";
 
-export const profile = {
+export const locales = ["pt", "en", "fr"] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = "pt";
+
+export const hasLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value);
+
+/** Caminho da página inicial de cada idioma (o português fica na raiz). */
+export const localePath = (locale: Locale) => (locale === defaultLocale ? "/" : `/${locale}`);
+
+export const localeMeta: Record<Locale, { short: string; name: string; htmlLang: string; ogLocale: string }> = {
+  pt: { short: "PT", name: "Português", htmlLang: "pt-BR", ogLocale: "pt_BR" },
+  en: { short: "EN", name: "English", htmlLang: "en", ogLocale: "en_US" },
+  fr: { short: "FR", name: "Français", htmlLang: "fr", ogLocale: "fr_FR" },
+};
+
+export const identity = {
   name: "Anderson Mendes de Souza",
   initials: "AM",
-  role: "Analista de Dados",
-  // Linha 1, linha 2 e a palavra em destaque (serifada) no fim da linha 2.
-  headline: { line1: "Transformo dados", line2: "em", accent: "decisões" },
-  summary:
-    "Analista de Dados com experiência prática em Python, SQL e automação com N8N, transformando dados em insights acionáveis para o negócio.",
-  location: "Curvelo, MG · Brasil",
   email: "mendes.ams@gmail.com",
   available: true,
 };
@@ -21,118 +30,6 @@ export const socials = [
   { label: "GitHub", href: "https://github.com/andersonmsouza", icon: "github" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/anderson-mendes-souza-python/", icon: "linkedin" },
 ] as const;
-
-export const nav = [
-  { label: "Sobre", href: "#sobre" },
-  { label: "Trajetória", href: "#trajetoria" },
-  { label: "Projetos", href: "#projetos" },
-  { label: "Habilidades", href: "#habilidades" },
-  { label: "Contato", href: "#contato" },
-];
-
-export const stats = [
-  { value: "7+", label: "anos de experiência" },
-  { value: "Python", label: "& SQL" },
-  { value: "N8N", label: "automação" },
-];
-
-// Traduzido do resumo do LinkedIn.
-export const about = {
-  title: { text: "Dados que viram", accent: "decisões de negócio" },
-  paragraphs: [
-    "Sou Analista de Dados com experiência prática em Python (Pandas, NumPy, Matplotlib e Streamlit), SQL (MySQL e PostgreSQL) e automação de processos com N8N, transformando dados em insights acionáveis para o negócio.",
-    "Atuo em análise exploratória, tratamento e visualização de dados, construção de dashboards e automação de fluxos de trabalho, reduzindo o esforço operacional manual. Tenho base em Ciência de Dados e Inteligência Artificial, e uso IA para trabalhar mais rápido, validando cada resultado com SQL e estatística.",
-    "Sou formado em Análise e Desenvolvimento de Sistemas, com experiência desde 2019 em ambientes de negócios e tecnologia. Estou aberto a oportunidades como Analista de Dados e a conversas sobre Análise de Dados, Automação e Business Intelligence.",
-  ],
-};
-
-export const experience = [
-  {
-    role: "Analista de Dados",
-    org: "Mendes & Souza Marketing Digital",
-    period: "nov. 2019 – atual",
-    place: "Curvelo, MG",
-  },
-  {
-    role: "Desenvolvedor",
-    org: "Freelancer",
-    period: undefined as string | undefined,
-    place: undefined as string | undefined,
-  },
-];
-
-export const education = [
-  {
-    course: "Tecnólogo em Análise e Desenvolvimento de Sistemas",
-    org: "Grupo Projeção",
-    area: "Tecnologia da Informação",
-  },
-];
-
-export const languages = [
-  { name: "Português", level: "Nativo" },
-  { name: "Inglês", level: "Profissional limitado" },
-  { name: "Francês", level: "Profissional limitado" },
-];
-
-export type Project = {
-  title: string;
-  description: string;
-  tags: string[];
-  icon: IconName;
-  repo?: string;
-  demo?: string;
-  highlights: string[];
-};
-
-export const projects: Project[] = [
-  {
-    title: "SuperRH Intelligence",
-    description:
-      "Projeto real, construído do zero para uma rede de supermercados do DF: plataforma de recrutamento com banco de talentos, vagas e processos seletivos por loja e análise de currículos com IA. A decisão final é sempre humana.",
-    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Python", "FastAPI", "N8N", "IA"],
-    icon: "chart",
-    highlights: [
-      "Isolamento entre lojas garantido no banco (Row Level Security)",
-      "Currículos em PDF, Word e foto lidos por IA e comparados com a vaga",
-      "Recebimento automático por e-mail com N8N",
-      "Mais de 350 testes automáticos",
-    ],
-    repo: "https://github.com/andersonmsouza/superrh-intelligence",
-    demo: "https://superrh-intelligence-flame.vercel.app",
-  },
-  {
-    title: "Este portfólio",
-    description:
-      "Site pessoal com fundo animado, tipografia editorial e componentes em vidro, feito em Next.js e publicado na Vercel.",
-    tags: ["Next.js 16", "React 19", "Tailwind 4"],
-    icon: "magic",
-    highlights: ["Fundo aurora em CSS puro", "Animações que respeitam reduced motion", "Fontes locais otimizadas"],
-  },
-];
-
-export const skills: { title: string; text: string; icon: IconName }[] = [
-  {
-    title: "Análise de Dados",
-    text: "Análise exploratória, tratamento e visualização com Pandas, NumPy e Matplotlib, e consultas SQL avançadas em MySQL e PostgreSQL.",
-    icon: "chart",
-  },
-  {
-    title: "Automação de Processos",
-    text: "Fluxos no N8N e scripts Python que eliminam tarefas repetitivas e reduzem trabalho manual.",
-    icon: "magic",
-  },
-  {
-    title: "Dashboards & Apps de Dados",
-    text: "Dashboards e aplicações interativas com Streamlit para apresentar resultados de forma clara.",
-    icon: "code",
-  },
-  {
-    title: "IA Aplicada",
-    text: "Base em Ciência de Dados e IA: uso IA para acelerar o trabalho, validando cada resultado com SQL e estatística.",
-    icon: "cpu",
-  },
-];
 
 export const tools = [
   "Python",
@@ -147,3 +44,80 @@ export const tools = [
   "Git & GitHub",
   "LLM APIs",
 ];
+
+/** Parte técnica dos projetos; descrição e destaques vêm de cada idioma. */
+export const projectMeta = {
+  superrh: {
+    title: "SuperRH Intelligence",
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Python", "FastAPI", "N8N", "IA"],
+    icon: "chart" as IconName,
+    repo: "https://github.com/andersonmsouza/superrh-intelligence",
+    demo: "https://superrh-intelligence-flame.vercel.app",
+  },
+  portfolio: {
+    tags: ["Next.js 16", "React 19", "Tailwind 4"],
+    icon: "magic" as IconName,
+  },
+};
+
+/** Título com uma parte final em destaque (fonte serifada). */
+export type Accented = { text: string; accent: string };
+
+export type Project = {
+  title: string;
+  description: string;
+  tags: string[];
+  icon: IconName;
+  repo?: string;
+  demo?: string;
+  highlights: string[];
+};
+
+export type Content = {
+  meta: { description: string };
+  profile: {
+    role: string;
+    headline: { line1: string; line2: string; accent: string };
+    summary: string;
+    location: string;
+  };
+  nav: { label: string; href: string }[];
+  stats: { value: string; label: string }[];
+  about: { title: Accented; paragraphs: string[] };
+  experience: { role: string; org: string; period?: string; place?: string }[];
+  education: { course: string; org: string; area: string }[];
+  languages: { name: string; level: string }[];
+  projects: Project[];
+  skills: { title: string; text: string; icon: IconName }[];
+  ui: {
+    navAria: string;
+    letsTalk: string;
+    openMenu: string;
+    closeMenu: string;
+    languageAria: string;
+    available: string;
+    hello: string;
+    viewProjects: string;
+    getInTouch: string;
+    aboutEyebrow: string;
+    journeyEyebrow: string;
+    journeyTitle: Accented;
+    experienceLabel: string;
+    educationLabel: string;
+    languagesLabel: string;
+    projectsEyebrow: string;
+    projectsTitle: Accented;
+    projectsDescription: string;
+    technologiesAria: string;
+    code: string;
+    viewLive: string;
+    skillsEyebrow: string;
+    skillsTitle: Accented;
+    toolsAria: string;
+    contactEyebrow: string;
+    contactTitle: Accented;
+    contactText: string;
+    footer: string;
+    backToTop: string;
+  };
+};

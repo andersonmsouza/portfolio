@@ -4,6 +4,11 @@ Site pessoal em **Next.js 16 + React 19 + Tailwind CSS 4**, com visual escuro, f
 tipografia Inter + Instrument Serif e cards em vidro — inspirado no design system de referência
 em `asimov-design-system/` (pasta local, ignorada pelo git).
 
+## Idiomas
+
+O site existe em português (`/`), inglês (`/en`) e francês (`/fr`), com seletor de idioma no topo.
+O `proxy.ts` serve o português na raiz e redireciona `/pt` para `/`.
+
 ## Rodar localmente
 
 ```bash
@@ -17,9 +22,10 @@ npm run lint
 
 | O quê | Arquivo |
 | --- | --- |
-| Nome, textos, projetos, habilidades, links | `app/data/portfolio.ts` (itens com `TODO`) |
+| Textos em cada idioma | `app/data/locales/pt.ts`, `en.ts`, `fr.ts` (edite os três) |
+| Nome, e-mail, links, ferramentas, tags dos projetos | `app/data/portfolio.ts` |
 | Cores de acento (tema) | `app/globals.css` → variáveis `--ui-accent*` em `:root` |
-| Seções da página | `app/page.tsx` |
+| Seções da página | `app/[lang]/page.tsx` |
 | Componentes (botão, header, fundo, ícones) | `app/components/` |
 | Fontes locais | `app/fonts/` (licença OFL) |
 
