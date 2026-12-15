@@ -72,7 +72,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </div>
 
             <dl
-              className="hero-in mt-16 grid w-full max-w-2xl grid-cols-3 divide-x divide-white/5 rounded-2xl border border-white/5 bg-white/[0.02] backdrop-blur-sm"
+              className="hero-in mt-16 grid w-full max-w-2xl grid-cols-3 divide-x divide-white/5 rounded-2xl border border-white/5 bg-white/[0.02]"
               style={{ "--hero-delay": "320ms" } as React.CSSProperties}
             >
               {stats.map((s) => (

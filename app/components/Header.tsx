@@ -52,7 +52,7 @@ export function Header({ locale, nav, ui }: { locale: Locale; nav: Content["nav"
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled || open
-          ? "border-b border-[color-mix(in_srgb,var(--ui-accent)_12%,transparent)] bg-[#060608]/75 backdrop-blur-xl"
+          ? "border-b border-[color-mix(in_srgb,var(--ui-accent)_12%,transparent)] bg-[#060608]/80 backdrop-blur-md"
           : "border-b border-transparent"
       }`}
     >
