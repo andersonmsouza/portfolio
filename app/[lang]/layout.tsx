@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { getContent } from "../data/content";
-import { hasLocale, identity, localeMeta, localePath, locales } from "../data/portfolio";
+import { hasLocale, identity, localeMeta, localePath, locales, siteUrl } from "../data/portfolio";
 import "../globals.css";
 
 // Fontes locais (licença OFL) — mesmas do design system de referência.
@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const t = getContent(lang);
   const title = `${identity.name} — ${t.profile.role}`;
   return {
+    metadataBase: siteUrl,
     title,
     description: t.meta.description,
     alternates: {
@@ -48,6 +49,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     openGraph: {
       title,
       description: t.meta.description,
+      url: localePath(lang),
+      siteName: identity.name,
       locale: localeMeta[lang].ogLocale,
       alternateLocale: locales.filter((l) => l !== lang).map((l) => localeMeta[l].ogLocale),
       type: "website",

@@ -19,6 +19,17 @@ export const localeMeta: Record<Locale, { short: string; name: string; htmlLang:
   fr: { short: "FR", name: "Français", htmlLang: "fr", ogLocale: "fr_FR" },
 };
 
+/**
+ * Endereço público do site, usado para gerar links completos (hreflang, canonical, Open Graph).
+ * Na Vercel, VERCEL_PROJECT_PRODUCTION_URL traz o domínio de produção sozinho; se um dia
+ * você ligar um domínio próprio, ele passa a valer sem mexer aqui.
+ */
+export const siteUrl = new URL(
+  process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://portfolio-eta-ivory-47.vercel.app",
+);
+
 export const identity = {
   name: "Anderson Mendes de Souza",
   initials: "AM",
