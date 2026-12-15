@@ -54,6 +54,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       locale: localeMeta[lang].ogLocale,
       alternateLocale: locales.filter((l) => l !== lang).map((l) => localeMeta[l].ogLocale),
       type: "website",
+      // Gerada por scripts/og-image.mjs (rode de novo se mudar foto, cargo ou frase de destaque).
+      images: [{ url: `/og/${lang}.jpg`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: t.meta.description,
+      images: [`/og/${lang}.jpg`],
     },
   };
 }

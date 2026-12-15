@@ -30,6 +30,8 @@ npm run lint
 | Seções da página | `app/[lang]/page.tsx` |
 | Componentes (botão, header, fundo, ícones) | `app/components/` |
 | Fontes locais | `app/fonts/` (licença OFL) |
+| Foto | `app/assets/anderson-mendes.jpg` |
+| Imagem de prévia ao compartilhar o link | `public/og/*.jpg`, gerada com `node scripts/og-image.mjs` (precisa do Chrome) |
 
 ## Deploy na Vercel
 
