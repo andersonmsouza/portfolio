@@ -3,6 +3,11 @@
 import { useEffect, useState } from "react";
 import { identity, localeMeta, localePath, locales, type Content, type Locale } from "@/app/data/portfolio";
 
+/** Grava a escolha de idioma (lida pelo proxy.ts) para a página inicial não redirecionar mais. */
+const rememberLocale = (l: Locale) => {
+  document.cookie = `lang=${l}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+};
+
 function LanguageSwitcher({ current, label, className = "" }: { current: Locale; label: string; className?: string }) {
   return (
     <ul className={`flex items-center gap-1 text-sm font-medium ${className}`} aria-label={label}>
@@ -11,7 +16,9 @@ function LanguageSwitcher({ current, label, className = "" }: { current: Locale;
         return (
           <li key={l}>
             <a
-              href={localePath(l)}
+              // Português aponta para /pt, que grava a escolha no servidor e leva para "/" (funciona sem JS).
+              href={l === "pt" ? "/pt" : localePath(l)}
+              onClick={() => rememberLocale(l)}
               hrefLang={localeMeta[l].htmlLang}
               lang={localeMeta[l].htmlLang}
               title={localeMeta[l].name}

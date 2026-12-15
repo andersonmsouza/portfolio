@@ -7,7 +7,9 @@ em `asimov-design-system/` (pasta local, ignorada pelo git).
 ## Idiomas
 
 O site existe em português (`/`), inglês (`/en`) e francês (`/fr`), com seletor de idioma no topo.
-O `proxy.ts` serve o português na raiz e redireciona `/pt` para `/`.
+Na página inicial (`/`) o idioma é automático (`proxy.ts`): a escolha feita no seletor (cookie `lang`)
+vence; senão o idioma do navegador decide (inglês ou francês redirecionam; outros idiomas vão para o inglês;
+sem preferência, fica o português). `/pt` grava a escolha do português e leva para `/`.
 
 ## Rodar localmente
 
