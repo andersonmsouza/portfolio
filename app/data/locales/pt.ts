@@ -61,6 +61,18 @@ export const pt: Content = {
       ],
     },
     {
+      ...projectMeta.marketing,
+      description:
+        "Dashboard de performance de marketing com dados reais de e-commerce do GA4 (amostra pública do Google): pipeline em SQL e Python que leva os dados do BigQuery a um painel interativo de receita, ROAS, CPA e funil.",
+      highlights: [
+        "Tráfego, funil e receita reais; investimento em mídia simulado e sempre identificado",
+        "Métricas recalculadas a partir das somas do período, sem médias de médias",
+        "Filtros por período e canal, comparação com o período anterior",
+        "Três idiomas e três modos de cor",
+        "Testes em Python e TypeScript",
+      ],
+    },
+    {
       ...projectMeta.portfolio,
       title: "Este portfólio",
       description:

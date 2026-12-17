@@ -66,6 +66,18 @@ export const fr: Content = {
       ],
     },
     {
+      ...projectMeta.marketing,
+      description:
+        "Tableau de bord de performance marketing sur des données e-commerce GA4 réelles (échantillon public de Google) : un pipeline SQL et Python mène les données de BigQuery à une vue interactive des revenus, du ROAS, du CPA et de l'entonnoir.",
+      highlights: [
+        "Trafic, entonnoir et revenus réels ; dépenses média simulées et toujours signalées",
+        "Indicateurs recalculés à partir des totaux de la période, jamais de moyennes de moyennes",
+        "Filtres par période et par canal, comparaison avec la période précédente",
+        "Trois langues et trois modes d'affichage",
+        "Tests en Python et TypeScript",
+      ],
+    },
+    {
       ...projectMeta.portfolio,
       title: "Ce portfolio",
       description:

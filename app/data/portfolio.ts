@@ -69,6 +69,13 @@ export const projectMeta = {
     repo: "https://github.com/andersonmsouza/superrh-intelligence",
     demo: "https://superrh-intelligence-flame.vercel.app",
   },
+  marketing: {
+    title: "Marketing Analytics Dashboard",
+    tags: ["Python", "SQL", "BigQuery", "Pandas", "Next.js", "TypeScript", "Recharts"],
+    icon: "chart" as IconName,
+    repo: "https://github.com/andersonmsouza/marketing-analytics-dashboard",
+    demo: "https://marketing-analytics-dashboard-one.vercel.app",
+  },
   portfolio: {
     tags: ["Next.js 16", "React 19", "Tailwind 4"],
     icon: "magic" as IconName,

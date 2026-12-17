@@ -62,6 +62,18 @@ export const en: Content = {
       ],
     },
     {
+      ...projectMeta.marketing,
+      description:
+        "Marketing performance dashboard on real GA4 e-commerce data (Google's public sample): a SQL and Python pipeline takes the data from BigQuery to an interactive view of revenue, ROAS, CPA and the funnel.",
+      highlights: [
+        "Real traffic, funnel and revenue; media spend is simulated and always labeled",
+        "Metrics recomputed from period totals, never averages of averages",
+        "Period and channel filters, comparison with the previous period",
+        "Three languages and three color modes",
+        "Tests in Python and TypeScript",
+      ],
+    },
+    {
       ...projectMeta.portfolio,
       title: "This portfolio",
       description:
